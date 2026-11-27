@@ -825,6 +825,8 @@
             el.classList.remove('dragging');
             el.style.cursor = 'pointer';
 
+            if (e.type === 'pointercancel') return;
+
             const dx = Math.abs(e.clientX - startX);
             const dy = Math.abs(e.clientY - startY);
             const moved = dx > TAP_THRESHOLD || dy > TAP_THRESHOLD;
@@ -839,7 +841,7 @@
                 });
             } else {
                 // Nhấp vào bất kỳ đâu trên thanh (trừ nút X) => nhảy vào trang học
-                window.open(STUDY_URL, '_blank');
+                window.open(STUDY_URL, '_blank', 'noopener,noreferrer');
             }
         }
 
